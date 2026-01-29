@@ -1,0 +1,33 @@
+Đề bài: Hãy dùng Optional Chaining (?.) và Nullish Coalescing (??) để lấy ra các thông tin sau từ object student mà không được để chương trình bị lỗi:
+
+Lấy tên thành phố (city). Nếu không có, mặc định là "Unknown City".
+
+Lấy điểm số (gpa). Nếu không có, mặc định là 0.
+
+Gọi hàm sayHello(). Nếu hàm không tồn tại, không làm gì cả (không báo lỗi).
+
+const student = {
+    id: 1,
+    profile: {
+        name: "Huy",
+        // address: { city: "Da Lat" } -> Đoạn này có thể bị thiếu
+    },
+    // gpa: 0, -> Đoạn này có thể bị thiếu
+    // sayHello: () => console.log("Hi!") -> Đoạn này có thể bị thiếu
+};
+
+// Viết code của bạn ở đây:
+let city = // ...
+let gpa = // ...
+// Gọi hàm sayHello() an toàn tại đây...
+// 1. Lấy city (Truy cập sâu nhiều tầng)
+let city = student.profile?.address?.city ?? "Unknown City";
+// Giải thích: Nếu không có profile hoặc không có address, nó sẽ dừng lại và lấy vế phải luôn.
+
+// 2. Lấy gpa
+let gpa = student.gpa ?? 0;
+// Giải thích: Nếu gpa = 0, nó vẫn lấy 0. Nếu gpa bị thiếu (undefined), nó lấy 0.
+
+// 3. Gọi hàm an toàn (Đây là kỹ thuật rất hay!)
+student.sayHello?.();
+// Giải thích: Nếu sayHello tồn tại, nó sẽ thực thi. Nếu không, nó im lặng bỏ qua, không báo lỗi.
